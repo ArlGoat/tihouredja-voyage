@@ -1059,6 +1059,41 @@ section {
   box-shadow: 0 20px 60px rgba(46, 31, 13, 0.12);
 }
 
+.destination-photo-grid .gallery-video-preview {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 260px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 8px;
+  background: #111;
+  cursor: pointer;
+}
+
+.gallery-video-preview video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-video-preview span {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  padding-left: 4px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(10, 9, 6, 0.75);
+  color: white;
+  font-size: 20px;
+}
+
 .home-destination-gallery {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1196,6 +1231,13 @@ section {
   object-fit: contain;
 }
 
+.lightbox-video {
+  display: block;
+  width: min(90vw, 1200px);
+  max-height: 82vh;
+  object-fit: contain;
+}
+
 /* Close button */
 .lightbox-close {
   position: absolute;
@@ -1303,6 +1345,11 @@ section {
 .destination-photo-grid .gallery-item-wrapper:nth-child(1),
 .destination-photo-grid .gallery-item-wrapper:nth-child(7n) {
   grid-row: span 2;
+}
+
+/* The first Camel Trip gallery item is a video; keep it to one masonry row. */
+.destination-photo-grid .gallery-item-wrapper:has(> .gallery-video-preview) {
+  grid-row: auto;
 }
 
 .destination-photo-grid .gallery-item-wrapper:nth-child(1) img,
@@ -3113,6 +3160,20 @@ details p {
   bottom: 0;
   left: 0;
   right: 0;
+  height: 50%;
+  background: linear-gradient(to bottom, transparent 0%, rgba(234,212,170,0.15) 40%, rgba(234,212,170,0.55) 65%, rgba(234,212,170,0.85) 82%, #ead4aa 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.camel-page-hero {
+  background-image: url("/assets/destinations/camel-trip/289e924a-d72e-4f8e-b799-6489bb8df2e7.JPG");
+}
+
+.camel-page-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
   height: 50%;
   background: linear-gradient(to bottom, transparent 0%, rgba(234,212,170,0.15) 40%, rgba(234,212,170,0.55) 65%, rgba(234,212,170,0.85) 82%, #ead4aa 100%);
   pointer-events: none;

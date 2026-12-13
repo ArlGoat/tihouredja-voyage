@@ -89,6 +89,9 @@ export default function LightboxGallery({ images, altPrefix }: LightboxGalleryPr
     setMousePos({ x, y });
   }, [zoomed]);
 
+  const selectedMedia = selectedIndex === null ? null : images[selectedIndex];
+  const selectedIsVideo = selectedMedia?.toLowerCase().endsWith(".mp4") ?? false;
+
   // Keyboard navigation + lock body scroll
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -131,7 +134,7 @@ export default function LightboxGallery({ images, altPrefix }: LightboxGalleryPr
       <div
         ref={contentRef}
         className={`lightbox-content ${zoomed ? "lightbox-zoomed" : ""}`}
-        onClick={toggleZoom}
+        onClick={selectedIsVideo ? (e) => e.stopPropagation() : toggleZoom}
         onMouseMove={handleMouseMove}
         style={zoomed ? {
           cursor: "zoom-out",
@@ -140,16 +143,32 @@ export default function LightboxGallery({ images, altPrefix }: LightboxGalleryPr
           cursor: "zoom-in",
         }}
       >
-        <Image
-          src={images[selectedIndex]}
-          alt={`${altPrefix} full size ${selectedIndex + 1}`}
-          width={1800}
-          height={1200}
-          className="lightbox-image"
-          sizes="90vw"
-          priority
-          draggable={false}
-        />
+        {selectedIsVideo ? (
+          <video
+            src={selectedMedia!}
+            className="lightbox-video"
+            controls
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            poster={images.find((item) => !item.toLowerCase().endsWith(".mp4"))}
+            onClick={(e) => e.stopPropagation()}
+            aria-label={`${altPrefix} video`}
+          />
+        ) : (
+          <Image
+            src={selectedMedia!}
+            alt={`${altPrefix} full size ${selectedIndex + 1}`}
+            width={1800}
+            height={1200}
+            className="lightbox-image"
+            sizes="90vw"
+            priority
+            draggable={false}
+          />
+        )}
       </div>
       <button className={`lightbox-nav next ${zoomed ? "lightbox-hide-ui" : ""}`} onClick={showNext} aria-label="Next image">
         &#10095;
@@ -170,15 +189,29 @@ export default function LightboxGallery({ images, altPrefix }: LightboxGalleryPr
             data-index={index}
             className={`gallery-item-wrapper ${visibleImages.has(index) ? "gallery-item-visible" : ""}`}
           >
-            <Image
-              src={image}
-              alt={`${altPrefix} ${index + 1}`}
-              width={760}
-              height={540}
-              sizes="(max-width: 880px) 50vw, 33vw"
-              onClick={() => openLightbox(index)}
-              className="gallery-image-interactive"
-            />
+            {image.toLowerCase().endsWith(".mp4") ? (
+              <button className="gallery-video-preview" onClick={() => openLightbox(index)} aria-label={`Open ${altPrefix} video`}>
+                <video
+                  src={image}
+                  muted
+                  autoPlay
+                  loop
+                  playsInline
+                  preload="auto"
+                  poster={images.find((item) => !item.toLowerCase().endsWith(".mp4"))}
+                />
+              </button>
+            ) : (
+              <Image
+                src={image}
+                alt={`${altPrefix} ${index + 1}`}
+                width={760}
+                height={540}
+                sizes="(max-width: 880px) 50vw, 33vw"
+                onClick={() => openLightbox(index)}
+                className="gallery-image-interactive"
+              />
+            )}
           </div>
         ))}
       </div>

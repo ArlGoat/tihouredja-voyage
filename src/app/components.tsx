@@ -17,6 +17,8 @@ const navLabels = {
     faq: "FAQ",
     practical: "Practical Info",
     whatsapp: "WhatsApp",
+    camel: "Camel Trip",
+    camelSub: "Tuareg caravan & golden dunes",
   },
   fr: {
     destinations: "Destinations",
@@ -26,6 +28,8 @@ const navLabels = {
     faq: "FAQ",
     practical: "Infos Pratiques",
     whatsapp: "WhatsApp",
+    camel: "Méharée au Sahara",
+    camelSub: "Caravane touarègue et dunes dorées",
   },
 };
 
@@ -87,15 +91,19 @@ export function Header({ locale = "en" }: { locale?: Locale } = {}) {
             <div className="nav-dropdown-menu">
               <Link href={`${prefix}/destinations/tadrart-rouge`} className="nav-dropdown-item">
                 <span className="dropdown-item-title">Tadrart Rouge</span>
-                <span className="dropdown-item-sub">Red dunes & canyons</span>
+                <span className="dropdown-item-sub">{locale === "fr" ? "Dunes rouges et canyons" : "Red dunes & canyons"}</span>
               </Link>
               <Link href={`${prefix}/destinations/ihrir-erg-admer`} className="nav-dropdown-item">
                 <span className="dropdown-item-title">Ihrir & Erg Admer</span>
-                <span className="dropdown-item-sub">Oasis & golden dunes</span>
+                <span className="dropdown-item-sub">{locale === "fr" ? "Oasis et dunes dorées" : "Oasis & golden dunes"}</span>
               </Link>
               <Link href={`${prefix}/destinations/tassili-najjer-sefar`} className="nav-dropdown-item">
                 <span className="dropdown-item-title">Tassili n'Ajjer Sefar</span>
-                <span className="dropdown-item-sub">A museum under the open sky</span>
+                <span className="dropdown-item-sub">{locale === "fr" ? "Un musée à ciel ouvert" : "A museum under the open sky"}</span>
+              </Link>
+              <Link href={`${prefix}/destinations/camel-trip`} className="nav-dropdown-item">
+                <span className="dropdown-item-title">{labels.camel}</span>
+                <span className="dropdown-item-sub">{labels.camelSub}</span>
               </Link>
             </div>
           </div>
@@ -142,6 +150,7 @@ export function Header({ locale = "en" }: { locale?: Locale } = {}) {
           <Link href={`${prefix}/destinations/tadrart-rouge`} style={{paddingLeft: "14px", fontSize: "13px", opacity: 0.7}}>↳ Tadrart Rouge</Link>
           <Link href={`${prefix}/destinations/ihrir-erg-admer`} style={{paddingLeft: "14px", fontSize: "13px", opacity: 0.7}}>↳ Ihrir & Erg Admer</Link>
           <Link href={`${prefix}/destinations/tassili-najjer-sefar`} style={{paddingLeft: "14px", fontSize: "13px", opacity: 0.7}}>↳ Tassili n'Ajjer Sefar</Link>
+          <Link href={`${prefix}/destinations/camel-trip`} style={{paddingLeft: "14px", fontSize: "13px", opacity: 0.7}}>↳ {labels.camel}</Link>
           <Link href={`${prefix}/craft`}>{labels.craft}</Link>
           <Link href={`${prefix}/practical-information`}>{labels.practical}</Link>
           <Link href={`${prefix}/book-now`}>{labels.book}</Link>

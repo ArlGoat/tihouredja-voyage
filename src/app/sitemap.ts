@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/destinations/tadrart-rouge',
     '/destinations/ihrir-erg-admer',
     '/destinations/tassili-najjer-sefar',
+    '/destinations/camel-trip',
   ];
 
   // Generate EN and FR versions

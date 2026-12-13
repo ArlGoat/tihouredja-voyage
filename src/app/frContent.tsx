@@ -78,6 +78,7 @@ export const homeServices = [
 
 const tadrartBase = "/assets/destinations/tadrart-rouge";
 const ihrirBase = "/assets/destinations/ihrir-erg-admer";
+const camelBase = "/assets/destinations/camel-trip";
 const sefarBase = "/assets/destinations/sefar";
 const craftBase = "/assets/craft";
 
@@ -144,6 +145,51 @@ export const ihrirGallery = [
 const ihrirItineraryIndices = [12, 17, 15, 11, 3, 6, 1];
 export const ihrirItineraryImages = ihrirItineraryIndices.map(i => ihrirGallery[i]);
 export const ihrirGalleryFiltered = ihrirGallery.filter((_, i) => !ihrirItineraryIndices.includes(i));
+
+export const camelGallery = [
+  "01265d38-0f80-43e2-b6b4-db1f8a9a6bad.JPG",
+  "11ca18d1-406d-4e1b-955c-546a02b66ba6 2.JPG",
+  "11ca18d1-406d-4e1b-955c-546a02b66ba6.JPG",
+  "1334412f-3251-4054-970f-455bb5934fd3.JPG",
+  "19775977-1ec4-4118-858b-9356f0b13e7a 2.JPG",
+  "19775977-1ec4-4118-858b-9356f0b13e7a.JPG",
+  "228bf8be-e56e-48ff-b56b-74b2db75c749.JPG",
+  "22a85b01-73fc-4f8f-98b7-4d938a043d95.JPG",
+  "289e924a-d72e-4f8e-b799-6489bb8df2e7 2.JPG",
+  "2b362a7f-cb5e-4e0b-a167-d9aae671206e.JPG",
+  "3758da3e-9ffb-4a16-bc8f-fedd135c4925.JPG",
+  "42d5b152-938a-4049-a9ff-1bc00423a398 2.JPG",
+  "42d5b152-938a-4049-a9ff-1bc00423a398.JPG",
+  "539447a4-e792-4409-9e9d-cecdc4527be8 2.JPG",
+  "539447a4-e792-4409-9e9d-cecdc4527be8.JPG",
+  "7b56d000-f92f-4e1a-ae44-d5ffbf3ea9a7 2.JPG",
+  "7cf71c79-ad82-4bc7-86cd-74c7d000dc60.JPG",
+  "8aa92374-5669-4bb8-8859-e8ae43d07527.JPG",
+  "8abc8b70-2134-496e-8fbe-9b4bc3b0beda 2.JPG",
+  "8abc8b70-2134-496e-8fbe-9b4bc3b0beda 3.JPG",
+  "8bccf405-8967-4e92-a08f-adff0c109bff 2.JPG",
+  "8bccf405-8967-4e92-a08f-adff0c109bff.JPG",
+  "9f325b1a-c991-49ca-adf9-066887d5cc70 2.JPG",
+  "a3ad889b-0f32-44d5-b493-fb1b13c6bbaa.JPG",
+  "a5e16e88-ad44-4047-947b-7360ba059d29 2.JPG",
+  "a5e16e88-ad44-4047-947b-7360ba059d29.JPG",
+  "aac230cd-540a-4c80-8b24-359bf17b9ada.JPG",
+  "aee47da0-4f03-4bbe-844f-c422122cfe47 2.JPG",
+  "aee47da0-4f03-4bbe-844f-c422122cfe47.JPG",
+  "c4f75df3-5a90-41ab-a2c4-f69d1645af5d.JPG",
+  "c96747bb-7bc3-4e43-97bc-b60c7b0e9ed5 2.JPG",
+  "ca393209-e7b4-4cd2-832d-0b327be29bbc 2.JPG",
+  "d128bc0b-2ef0-41c1-80c7-d1615a90612e.JPG",
+  "d2d33453-64c0-4957-a2b5-1825e91c3ddb 2.JPG",
+  "e906d85e-a1f5-4bc4-adc6-50d347614c20.JPG",
+  "f79f3fc8-b1fa-443e-b7f9-13a7592f8b30.MP4",
+  "f96288de-5d88-4b53-b6f9-8631f5d1a7af.JPG"
+].map(file => `${camelBase}/${encodeURIComponent(file)}`);
+export const camelVideo = camelGallery.find(file => file.toLowerCase().endsWith(".mp4"))!;
+export const camelPhotos = camelGallery.filter(file => !file.toLowerCase().endsWith(".mp4"));
+const camelItineraryIndices = [0, 1, 2, 3, 4, 5, 6];
+export const camelItineraryImages = camelItineraryIndices.map(i => camelPhotos[i]);
+export const camelGalleryFiltered = camelPhotos.filter((_, i) => !camelItineraryIndices.includes(i));
 
 export const craftGallery = [
   "052a1d97-6b41-4608-b7da-09a4841ece42.JPG",
@@ -353,6 +399,23 @@ export const destinationGroups = [
       }
     ]
   },
+  {
+    name: "Méharée au Sahara",
+    kicker: "Au rythme des caravanes touarègues, entre dunes dorées et silence du désert",
+    cover: camelPhotos[0],
+    copy: "Découvrez le Sahara selon la tradition touarègue lors d'une méharée inoubliable à travers les paysages majestueux de Djanet et du Tassili n'Ajjer. Accompagné de chameliers locaux expérimentés, traversez de vastes dunes dorées, des canyons secrets et des sites d'art rupestre millénaires au rythme lent de la caravane. Savourez la cuisine traditionnelle du désert, le thé autour du feu et des nuits étoilées en bivouac.",
+    gallery: camelGallery,
+    details: [{ label: "Durée", value: "7 jours" }, { label: "Hébergement", value: "Bivouac" }, { label: "Encadrement", value: "Chameliers locaux expérimentés" }, { label: "Groupe", value: "Petits groupes" }],
+    itinerary: [
+      { day: "JOUR 01", title: "Arrivée à Djanet", copy: "Rencontre avec votre équipe touarègue et préparation de la caravane pour traverser le Sahara." },
+      { day: "JOUR 02", title: "Au cœur des dunes dorées", copy: "Début de la méharée à travers de vastes dunes, avec un repas préparé sur place et une nuit en bivouac." },
+      { day: "JOUR 03", title: "Sentiers anciens et art rupestre", copy: "Suivez les chemins paisibles du désert pour découvrir des sites d'art rupestre et des canyons secrets avec vos guides locaux." },
+      { day: "JOUR 04", title: "À travers les paysages du Tassili", copy: "Avancez au rythme paisible de la caravane dans les paysages majestueux de Djanet et du Tassili n'Ajjer." },
+      { day: "JOUR 05", title: "Soirée autour du feu", copy: "Savourez la cuisine traditionnelle du désert et le thé saharien autour du feu, sous un ciel étoilé." },
+      { day: "JOUR 06", title: "Retour à travers les dunes", copy: "Partagez une dernière journée avec la caravane de chameaux avant de reprendre la route vers Djanet." },
+      { day: "JOUR 07", title: "Départ de Djanet", copy: "Transfert à l'aéroport selon l'horaire de votre vol, avec de beaux souvenirs du Sahara." },
+    ],
+  },
 ];
 
 export const tripHighlights = [
@@ -398,43 +461,10 @@ export const craftHighlights = [
 ];
 
 export const tourDates = [
-  {
-    title: "Expédition Tadrart Rouge",
-    duration: "7 jours",
-    dates: [
-      "05 - 12 Octobre 2026",
-      "15 - 22 Octobre 2026",
-      "01 - 07 Novembre 2026",
-      "09 - 15 Novembre 2026",
-      "17 - 24 Novembre 2026",
-      "01 - 07 Décembre 2026",
-      "09 - 15 Décembre 2026",
-      "20 - 27 Décembre 2026",
-      "28 Décembre 2026 - 03 Janvier 2027",
-    ],
-  },
-  {
-    title: "Ihrir & Erg Admer",
-    duration: "7 jours",
-    dates: [
-      "12 - 18 Septembre",
-      "19 - 25 Septembre",
-      "26 Septembre - 02 Octobre",
-      "04 - 11 Octobre",
-      "18 - 24 Octobre",
-      "25 - 31 Octobre",
-      "01 - 07 Novembre",
-      "21 - 27 Novembre",
-    ],
-  },
-  {
-    title: "Tassili n'Ajjer Sefar",
-    duration: "8 jours",
-    dates: [
-      "05 - 12 Octobre 2026",
-      "15 - 22 Octobre 2026",
-    ],
-  },
+  { title: "Expédition Tadrart Rouge", duration: "7 jours", dates: ["09–14 Janvier 2027", "28 Janvier – 02 Février 2027", "20–25 Février 2027", "01–06 Mars 2027", "21–26 Mars 2027", "06–11 Avril 2027", "22–27 Avril 2027", "07–12 Mai 2027", "05–10 Octobre 2027", "20–25 Octobre 2027", "01–06 Novembre 2027", "15–20 Novembre 2027", "15–25 Décembre 2027", "28 Décembre 2027 – 02 Janvier 2028"] },
+  { title: "Ihrir & Erg Admer", duration: "7 jours", dates: ["20–25 Janvier 2027", "30 Janvier – 04 Février 2027", "09–14 Février 2027", "20–25 Février 2027", "11–16 Mars 2027", "22–27 Mars 2027", "01–06 Avril 2027", "20–25 Avril 2027", "01–06 Septembre 2027", "19–24 Septembre 2027", "30 Septembre – 05 Octobre 2027", "18–23 Octobre 2027", "04–09 Novembre 2027", "26 Novembre – 01 Décembre 2027", "09–14 Décembre 2027"] },
+  { title: "Tassili n'Ajjer Sefar", duration: "8 jours", dates: ["10–17 Janvier 2027", "14–21 Février 2027", "17–24 Mars 2027", "09–16 Octobre 2027", "20–27 Novembre 2027", "28 Décembre 2027 – 04 Janvier 2028"] },
+  { title: "Méharée au Sahara", duration: "7 jours", dates: ["15–24 Janvier 2027", "04–13 Février 2027", "09–18 Mars 2027", "22–28 Octobre 2027", "13–19 Novembre 2027", "12–18 Janvier 2028"] },
 ];
 
 export const pricing = [

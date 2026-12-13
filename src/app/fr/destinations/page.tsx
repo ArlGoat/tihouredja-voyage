@@ -4,13 +4,13 @@ import { Footer, Header } from "../../components";
 import HorizontalDestinations from "../../components/HorizontalDestinations";
 import { destinationGroups } from "../../frContent";
 
-const slugs = ["tadrart-rouge", "ihrir-erg-admer", "tassili-najjer-sefar"];
+const slugs = ["tadrart-rouge", "ihrir-erg-admer", "tassili-najjer-sefar", "camel-trip"];
 
 const marqueeItems = [
   "Tadrart Rouge", "·", "Tassili N'Ajjer Sefar", "·",
   "Désert du Sahara", "·", "Ihrir & Erg Admer", "·",
   "Djanet Algérie", "·", "Patrimoine de l'UNESCO", "·",
-  "Culture Touareg", "·", "Nuits en Bivouac", "·",
+  "Culture Touareg", "·", "Nuits en Bivouac", "·", "Méharée au Sahara", "·",
 ];
 
 export default function DestinationsPage() {
@@ -23,9 +23,9 @@ export default function DestinationsPage() {
         <div className="page-hero-overlay" />
         <div className="page-hero-content reveal">
           <p className="eyebrow">Nos destinations</p>
-          <h1>Tadrart Rouge, Ihrir, et Sefar</h1>
+          <h1>Tadrart Rouge, Ihrir, Sefar et Méharée au Sahara</h1>
           <p>
-            Trois des circuits les plus extraordinaires du Sahara — dunes rouges,
+            Quatre des circuits les plus extraordinaires du Sahara — dunes rouges,
             gravures préhistoriques, oasis et silence du désert.
           </p>
         </div>

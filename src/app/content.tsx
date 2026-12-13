@@ -78,6 +78,7 @@ export const homeServices = [
 
 const tadrartBase = "/assets/destinations/tadrart-rouge";
 const ihrirBase = "/assets/destinations/ihrir-erg-admer";
+const camelBase = "/assets/destinations/camel-trip";
 const sefarBase = "/assets/destinations/sefar";
 const craftBase = "/assets/craft";
 
@@ -147,6 +148,51 @@ export const ihrirGallery = [
 const ihrirItineraryIndices = [12, 17, 15, 11, 3, 6, 1];
 export const ihrirItineraryImages = ihrirItineraryIndices.map(i => ihrirGallery[i]);
 export const ihrirGalleryFiltered = ihrirGallery.filter((_, i) => !ihrirItineraryIndices.includes(i));
+
+export const camelGallery = [
+  "01265d38-0f80-43e2-b6b4-db1f8a9a6bad.JPG",
+  "11ca18d1-406d-4e1b-955c-546a02b66ba6 2.JPG",
+  "11ca18d1-406d-4e1b-955c-546a02b66ba6.JPG",
+  "1334412f-3251-4054-970f-455bb5934fd3.JPG",
+  "19775977-1ec4-4118-858b-9356f0b13e7a 2.JPG",
+  "19775977-1ec4-4118-858b-9356f0b13e7a.JPG",
+  "228bf8be-e56e-48ff-b56b-74b2db75c749.JPG",
+  "22a85b01-73fc-4f8f-98b7-4d938a043d95.JPG",
+  "289e924a-d72e-4f8e-b799-6489bb8df2e7 2.JPG",
+  "2b362a7f-cb5e-4e0b-a167-d9aae671206e.JPG",
+  "3758da3e-9ffb-4a16-bc8f-fedd135c4925.JPG",
+  "42d5b152-938a-4049-a9ff-1bc00423a398 2.JPG",
+  "42d5b152-938a-4049-a9ff-1bc00423a398.JPG",
+  "539447a4-e792-4409-9e9d-cecdc4527be8 2.JPG",
+  "539447a4-e792-4409-9e9d-cecdc4527be8.JPG",
+  "7b56d000-f92f-4e1a-ae44-d5ffbf3ea9a7 2.JPG",
+  "7cf71c79-ad82-4bc7-86cd-74c7d000dc60.JPG",
+  "8aa92374-5669-4bb8-8859-e8ae43d07527.JPG",
+  "8abc8b70-2134-496e-8fbe-9b4bc3b0beda 2.JPG",
+  "8abc8b70-2134-496e-8fbe-9b4bc3b0beda 3.JPG",
+  "8bccf405-8967-4e92-a08f-adff0c109bff 2.JPG",
+  "8bccf405-8967-4e92-a08f-adff0c109bff.JPG",
+  "9f325b1a-c991-49ca-adf9-066887d5cc70 2.JPG",
+  "a3ad889b-0f32-44d5-b493-fb1b13c6bbaa.JPG",
+  "a5e16e88-ad44-4047-947b-7360ba059d29 2.JPG",
+  "a5e16e88-ad44-4047-947b-7360ba059d29.JPG",
+  "aac230cd-540a-4c80-8b24-359bf17b9ada.JPG",
+  "aee47da0-4f03-4bbe-844f-c422122cfe47 2.JPG",
+  "aee47da0-4f03-4bbe-844f-c422122cfe47.JPG",
+  "c4f75df3-5a90-41ab-a2c4-f69d1645af5d.JPG",
+  "c96747bb-7bc3-4e43-97bc-b60c7b0e9ed5 2.JPG",
+  "ca393209-e7b4-4cd2-832d-0b327be29bbc 2.JPG",
+  "d128bc0b-2ef0-41c1-80c7-d1615a90612e.JPG",
+  "d2d33453-64c0-4957-a2b5-1825e91c3ddb 2.JPG",
+  "e906d85e-a1f5-4bc4-adc6-50d347614c20.JPG",
+  "f79f3fc8-b1fa-443e-b7f9-13a7592f8b30.MP4",
+  "f96288de-5d88-4b53-b6f9-8631f5d1a7af.JPG"
+].map(file => `${camelBase}/${encodeURIComponent(file)}`);
+export const camelVideo = camelGallery.find(file => file.toLowerCase().endsWith(".mp4"))!;
+export const camelPhotos = camelGallery.filter(file => !file.toLowerCase().endsWith(".mp4"));
+const camelItineraryIndices = [0, 1, 2, 3, 4, 5, 6];
+export const camelItineraryImages = camelItineraryIndices.map(i => camelPhotos[i]);
+export const camelGalleryFiltered = camelPhotos.filter((_, i) => !camelItineraryIndices.includes(i));
 
 export const craftGallery = [
   "052a1d97-6b41-4608-b7da-09a4841ece42.JPG",
@@ -254,49 +300,49 @@ export const destinationGroups = [
     kicker: "Oasis waters and golden dunes",
     cover: ihrirGallery[0],
     copy:
-      "Ce trek dans le Tassili est destiné aux amoureux de découverte, aux chercheurs de silence absolu, de régions inconnues et de rencontres authentiques au cœur du Sahara : le Tassili N'Ajjer (Réserve de l'Unesco). Accompagné de votre guide Touareg, vous sortez des sentiers battus situés à 230 KM au Nord de Djanet, de Dider à Ihrir (village typiquement touareg). Vous pénétrez dans une région du désert algérien, où rares sont ceux qui sont passés par là si ce n'est quelques animaux sauvages, gazelles, mouflons, chacals",
+      "This Tassili trek is made for travelers seeking discovery, absolute silence, remote places, and authentic encounters in the heart of the Sahara and the Tassili n'Ajjer UNESCO reserve. Accompanied by your Tuareg guide, leave the beaten track 230 km north of Djanet, travelling from Dider to Ihrir, a traditional Tuareg village. Enter a little-visited region of the Algerian desert, where wildlife such as gazelles, Barbary sheep, and jackals may be your only companions.",
     gallery: ihrirGallery,
     details: [
-      { label: "Période", value: "05 Octobre 2026" },
-      { label: "Hébergement", value: "Bivouac" },
-      { label: "Encadrement", value: "Guide local francophone ou English Touareg" },
-      { label: "Taille du groupe", value: "06 personnes minimum" },
+      { label: "Period", value: "October to April" },
+      { label: "Accommodation", value: "Bivouac" },
+      { label: "Guidance", value: "Local French or English-speaking Tuareg guide" },
+      { label: "Group size", value: "Minimum 6 people" },
     ],
     itinerary: [
       {
-        day: "Jour 01",
-        title: "Arrivée à Djanet",
-        copy: "Arrivée à l’aéroport de Djanet, accueil par notre équipe et transfert vers le lieu d’hébergement (hôtel ou campement) pour se reposer et profiter de l’ambiance saharienne. Nuit sur place."
+        day: "DAY 01",
+        title: "Arrival in Djanet",
+        copy: "Arrive at Djanet airport, meet our team, and transfer to your accommodation, either a hotel or camp, to rest and enjoy the Saharan atmosphere. Overnight stay."
       },
       {
-        day: "Jour 02",
-        title: "Djanet – Iherir",
-        copy: "Départ dans la matinée vers le village touareg d’Iherir, classé au patrimoine mondial de l’UNESCO. Découverte des habitations traditionnelles et promenade le long des oueds bordés de palmiers et de lauriers roses. Rencontre avec la population locale et découverte de son mode de vie. Nuit dans une maison traditionnelle touarègue."
+        day: "DAY 02",
+        title: "Djanet – Ihrir",
+        copy: "Travel in the morning to the Tuareg village of Ihrir, a UNESCO World Heritage site. Discover traditional homes and walk along palm- and oleander-lined wadis. Meet local residents and learn about their way of life. Overnight in a traditional Tuareg house."
       },
       {
-        day: "Jour 03",
-        title: "Iherir – Oued Idaren",
-        copy: "Poursuite de l’aventure à travers l’oued Idaren, réputé pour sa végétation luxuriante et ses paysages exceptionnels. Découverte des villages touaregs disséminés le long de la vallée. Bivouac et nuit en pleine nature."
+        day: "DAY 03",
+        title: "Ihrir – Oued Idaren",
+        copy: "Continue through Oued Idaren, known for its lush vegetation and exceptional scenery. Visit Tuareg villages scattered along the valley, then camp overnight in the open countryside."
       },
       {
-        day: "Jour 04",
+        day: "DAY 04",
         title: "Dider – Erg Admer",
-        copy: "Arrivée sur les vastes plaines désertiques de Dider où les paysages changent progressivement, laissant place aux étendues de sable et aux formations rocheuses. Continuation vers l’Erg Admer et ses immenses dunes dorées à perte de vue. Bivouac au cœur du désert sous un ciel étoilé."
+        copy: "Cross the wide desert plains of Dider, where sandy expanses and rock formations gradually transform the landscape. Continue toward Erg Admer and its immense golden dunes. Camp beneath the stars in the heart of the desert."
       },
       {
-        day: "Jour 05",
+        day: "DAY 05",
         title: "Essendilène – Tikoubaouine",
-        copy: "Descente vers l’oasis d’Essendilène, célèbre pour ses canyons spectaculaires entourés de palmiers et de lauriers roses. Poursuite de la randonnée vers Tikoubaouine afin d’admirer sa majestueuse arche rocheuse naturelle et profiter d’un cadre unique pour les photographies. Bivouac et nuit sur le site."
+        copy: "Descend to the Essendilène oasis, famous for spectacular canyons surrounded by palms and oleanders. Continue to Tikoubaouine to admire its majestic natural rock arch and enjoy a remarkable setting for photography. Camp overnight at the site."
       },
       {
-        day: "Jour 06",
-        title: "Emi N’Ekrar – Tilaline – In Lekou",
-        copy: "Visite des sites d’Emi N’Ekrar et de Tilaline, réputés pour leurs paysages sahariens grandioses et leurs impressionnantes formations rocheuses. Continuation vers In Lekou, lieu de bivouac, avec une halte pour admirer l’un des plus beaux couchers de soleil du Sahara. Nuit sous les étoiles."
+        day: "DAY 06",
+        title: "Emi N'Ekrar – Tilaline – In Lekou",
+        copy: "Visit Emi N'Ekrar and Tilaline, known for grand Saharan scenery and striking rock formations. Continue to In Lekou for camp, stopping to admire one of the Sahara's most beautiful sunsets. Overnight beneath the stars."
       },
       {
-        day: "Jour 07",
-        title: "Retour à Djanet",
-        copy: "Retour à Djanet et installation à la maison d’hôtes. Temps libre pour se reposer, prendre une douche et se détendre après plusieurs jours d’aventure. En fin de journée, visite de la ville, du musée, du marché traditionnel et découverte de l’artisanat touareg"
+        day: "DAY 07",
+        title: "Return to Djanet",
+        copy: "Return to Djanet and settle into the guesthouse. Enjoy free time to rest and freshen up after several days of adventure. In the late afternoon, visit the town, museum, and traditional market, and discover Tuareg crafts."
       }
     ]
   },
@@ -356,6 +402,28 @@ export const destinationGroups = [
       }
     ]
   },
+  {
+    name: "Camel Trip",
+    kicker: "Slow desert rhythms, golden dunes, and authentic Tuareg caravan life",
+    cover: camelPhotos[0],
+    copy: "Experience the Sahara the traditional Tuareg way on an unforgettable camel trek through the majestic landscapes of Djanet and Tassili n'Ajjer. Guided by seasoned local camel drivers, journey across vast golden dunes, hidden canyons, and ancient rock art sites at a peaceful pace. Enjoy freshly prepared desert meals, Saharan tea around the campfire, and nights under a canopy of stars.",
+    gallery: camelGallery,
+    details: [
+      { label: "Duration", value: "7 days" },
+      { label: "Accommodation", value: "Bivouac" },
+      { label: "Guide", value: "Experienced local camel drivers" },
+      { label: "Group Size", value: "Small groups" },
+    ],
+    itinerary: [
+      { day: "DAY 01", title: "Arrival in Djanet", copy: "Meet your local Tuareg team and prepare for the caravan journey through the Sahara." },
+      { day: "DAY 02", title: "Into the golden dunes", copy: "Begin the camel trek across sweeping dunes, stopping for a freshly prepared meal and a night in bivouac." },
+      { day: "DAY 03", title: "Ancient paths and rock art", copy: "Follow quiet desert paths to discover ancient rock art and hidden canyons with your local guides." },
+      { day: "DAY 04", title: "Across the Tassili landscapes", copy: "Ride at the peaceful pace of the caravan through the majestic landscapes of Djanet and Tassili n'Ajjer." },
+      { day: "DAY 05", title: "Desert campfire evening", copy: "Enjoy traditional desert meals and Saharan tea around the campfire beneath a canopy of stars." },
+      { day: "DAY 06", title: "Return through the dunes", copy: "Share a final day with the camel caravan before returning toward Djanet." },
+      { day: "DAY 07", title: "Departure from Djanet", copy: "Transfer to the airport according to your flight schedule, taking home lasting memories of the Sahara." },
+    ],
+  },
 ];
 
 export const tripHighlights = [
@@ -401,43 +469,10 @@ export const craftHighlights = [
 ];
 
 export const tourDates = [
-  {
-    title: "Tadrart Rouge Expedition",
-    duration: "7 days",
-    dates: [
-      "05 - 12 October 2026",
-      "15 - 22 October 2026",
-      "01 - 07 November 2026",
-      "09 - 15 November 2026",
-      "17 - 24 November 2026",
-      "01 - 07 December 2026",
-      "09 - 15 December 2026",
-      "20 - 27 December 2026",
-      "28 December 2026 - 03 January 2027",
-    ],
-  },
-  {
-    title: "Ihrir & Erg Admer",
-    duration: "7 days",
-    dates: [
-      "12 - 18 September",
-      "19 - 25 September",
-      "26 September - 02 October",
-      "04 - 11 October",
-      "18 - 24 October",
-      "25 - 31 October",
-      "01 - 07 November",
-      "21 - 27 November",
-    ],
-  },
-  {
-    title: "Tassili n'Ajjer Sefar",
-    duration: "8 days",
-    dates: [
-      "05 - 12 October 2026",
-      "15 - 22 October 2026",
-    ],
-  },
+  { title: "Tadrart Rouge Expedition", duration: "7 days", dates: ["09–14 January 2027", "28 January – 02 February 2027", "20–25 February 2027", "01–06 March 2027", "21–26 March 2027", "06–11 April 2027", "22–27 April 2027", "07–12 May 2027", "05–10 October 2027", "20–25 October 2027", "01–06 November 2027", "15–20 November 2027", "15–25 December 2027", "28 December 2027 – 02 January 2028"] },
+  { title: "Ihrir & Erg Admer", duration: "7 days", dates: ["20–25 January 2027", "30 January – 04 February 2027", "09–14 February 2027", "20–25 February 2027", "11–16 March 2027", "22–27 March 2027", "01–06 April 2027", "20–25 April 2027", "01–06 September 2027", "19–24 September 2027", "30 September – 05 October 2027", "18–23 October 2027", "04–09 November 2027", "26 November – 01 December 2027", "09–14 December 2027"] },
+  { title: "Tassili n'Ajjer Sefar", duration: "8 days", dates: ["10–17 January 2027", "14–21 February 2027", "17–24 March 2027", "09–16 October 2027", "20–27 November 2027", "28 December 2027 – 04 January 2028"] },
+  { title: "Camel Trip", duration: "7 days", dates: ["15–24 January 2027", "04–13 February 2027", "09–18 March 2027", "22–28 October 2027", "13–19 November 2027", "12–18 January 2028"] },
 ];
 
 export const pricing = [
